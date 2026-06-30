@@ -21,7 +21,9 @@ class _PeliculasScreenState extends State<PeliculasScreen> {
 
   Future<void> cargarPeliculas() async {
     try {
-      final response = await http.get(Uri.parse('https://jritsqmet.github.io/web-api/peliculas2.json'));
+      final response = await http.get(
+        Uri.parse('https://jritsqmet.github.io/web-api/peliculas2.json'),
+      );
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
         setState(() {
@@ -42,33 +44,18 @@ class _PeliculasScreenState extends State<PeliculasScreen> {
         content: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                p['enlaces']['image'],
-                height: 200,
-                width: double.infinity,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => 
-                  Container(
-                    height: 200,
-                    color: Colors.grey[300],
-                    child: const Icon(Icons.error, size: 50),
-                  ),
-              ),
+            Image.network(
+              p['enlaces']['image'],
+              height: 150,
+              fit: BoxFit.cover,
+              errorBuilder: (context, error, stackTrace) => 
+                const Icon(Icons.error, size: 50),
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Director: ${p['detalles']['director']}',
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 10),
+            Text('Director: ${p['detalles']['director']}'),
             Text('Duración: ${p['detalles']['duracion']}'),
-            const SizedBox(height: 12),
-            Text(
-              'Resumen: ${p['descripcion']}',
-              textAlign: TextAlign.justify,
-            ),
+            const SizedBox(height: 10),
+            Text(p['descripcion']),
           ],
         ),
         actions: [
@@ -84,27 +71,28 @@ class _PeliculasScreenState extends State<PeliculasScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      drawer: const MenuDrawer(),
-      body: isLoading 
-        ? const Center(child: CircularProgressIndicator())
-        : ListView.builder(
-            itemCount: peliculas.length,
-            itemBuilder: (context, index) {
-              final p = peliculas[index];
-              return ListTile(
-                leading: Image.network(
-                  p['enlaces']['image'], 
-                  width: 50, 
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) => 
-                    const Icon(Icons.error, size: 50),
-                ),
-                title: Text(p['titulo']),
-                subtitle: Text('Año: ${p['anio']}'),
-                onTap: () => mostrarDetalles(p),
-              );
-            },
-          ),
+      drawer: const MenuDrawer(), // Solo el drawer, sin AppBar
+      body: isLoading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView.builder(
+              itemCount: peliculas.length,
+              itemBuilder: (context, index) {
+                final p = peliculas[index];
+                return ListTile(
+                  leading: Image.network(
+                    p['enlaces']['image'],
+                    width: 50,
+                    errorBuilder: (context, error, stackTrace) => 
+                      const Icon(Icons.error),
+                  ),
+                  title: Text(p['titulo']),
+                  subtitle: Text('Año: ${p['anio']}'),
+                  onTap: () {
+                    mostrarDetalles(p);
+                  },
+                );
+              },
+            ),
     );
   }
 }

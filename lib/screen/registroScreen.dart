@@ -20,7 +20,7 @@ class _RegistroScreenState extends State<RegistroScreen> {
 
       if (!mounted) return;
       
-      // Mensaje de éxito antes de navegar
+  
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Registro exitoso, ya puedes iniciar sesión')),
       );
